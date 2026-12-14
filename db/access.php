@@ -54,6 +54,17 @@ $capabilities = [
             'manager' => CAP_ALLOW,
         ],
     ],
+    // Moderation section of the coordinator view: compares named markers with each other and lists students' marks.
+    // The report used to be in Teach Assist, so whoever could see it there can see it here. Without it: managers.
+    'gradereport/coifish:viewmoderation' => [
+        'riskbitmask' => RISK_PERSONAL,
+        'captype' => 'read',
+        'contextlevel' => CONTEXT_COURSE,
+        'archetypes' => [
+            'manager' => CAP_ALLOW,
+        ],
+        'clonepermissionsfrom' => 'local/teachassist:moderate',
+    ],
     'gradereport/coifish:viewallgroups' => [
         'riskbitmask' => RISK_PERSONAL,
         'captype' => 'read',

@@ -1,0 +1,127 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template gradereport_coifish/moderation_scripts
+
+    The scripts to check, a page at a time.
+
+    Example context (json):
+    {
+        "actionurl": "#",
+        "courseid": 2,
+        "cmid": 5,
+        "space": "scripts",
+        "scripts": {
+            "any": true,
+            "heading": "",
+            "text": "",
+            "overviewurl": "",
+            "options": [
+                {
+                    "id": 0,
+                    "label": "All markers (31)",
+                    "selected": true
+                }
+            ],
+            "order": "Largest difference first",
+            "hasscripts": true,
+            "table": {
+                "full": true,
+                "rows": [
+                    {
+                        "name": "Lerato Naidoo",
+                        "groups": "Group B",
+                        "marker": "Sam Marker",
+                        "mark": "35%",
+                        "evaluation": "68%",
+                        "markat": 35,
+                        "evaluationat": 68,
+                        "from": 35,
+                        "to": 68,
+                        "difference": "33 below",
+                        "hasgaps": true,
+                        "manygaps": "",
+                        "gaps": "Use of sources",
+                        "evaluationurl": "#",
+                        "evaluationlabel": "Evaluation of Lerato Naidoo",
+                        "gradeurl": "#",
+                        "gradelabel": "Grade Lerato Naidoo",
+                        "full": true
+                    }
+                ]
+            },
+            "haspages": true,
+            "range": "1 to 8 of 31",
+            "previousurl": "",
+            "nexturl": "#"
+        }
+    }
+}}
+{{#scripts}}
+    {{^any}}
+        <h3 class="coifish-mod-title">{{heading}}</h3>
+        <p>{{text}} {{#overviewurl}}<a href="{{overviewurl}}">{{#str}}moderation_scripts_overview, gradereport_coifish{{/str}}</a>{{/overviewurl}}</p>
+    {{/any}}
+    {{#any}}
+        <h3 class="visually-hidden">{{#str}}moderation_scripts_caption, gradereport_coifish{{/str}}</h3>
+        <div class="coifish-mod-bar">
+            <form method="get" action="{{actionurl}}">
+                <input type="hidden" name="id" value="{{courseid}}">
+                <input type="hidden" name="view" value="coordinator">
+                <input type="hidden" name="section" value="moderation">
+                <input type="hidden" name="cmid" value="{{cmid}}">
+                <input type="hidden" name="space" value="{{space}}">
+                <label for="coifish-mod-filter">{{#str}}moderation_col_marker, gradereport_coifish{{/str}}</label>
+                <select id="coifish-mod-filter" name="marker" class="form-select" onchange="this.form.submit();">
+                    {{#options}}<option value="{{id}}" {{#selected}}selected{{/selected}}>{{label}}</option>{{/options}}
+                </select>
+                <noscript><button class="btn btn-secondary btn-sm">{{#str}}moderation_show, gradereport_coifish{{/str}}</button></noscript>
+            </form>
+            {{#order}}<span class="coifish-mod-xs coifish-mod-muted coifish-mod-order">{{order}}</span>{{/order}}
+            {{#hasscripts}}
+            <nav class="coifish-mod-page " aria-label="{{#str}}moderation_pages, gradereport_coifish{{/str}}">
+                {{#haspages}}
+                    {{#previousurl}}<a href="{{previousurl}}" aria-label="{{#str}}moderation_scripts_previouspage, gradereport_coifish{{/str}}"><span aria-hidden="true">‹</span> {{#str}}moderation_scripts_previous, gradereport_coifish{{/str}}</a>{{/previousurl}}
+                    {{^previousurl}}<span class="coifish-mod-muted"><span aria-hidden="true">‹</span> {{#str}}moderation_scripts_previous, gradereport_coifish{{/str}}</span>{{/previousurl}}
+                {{/haspages}}
+                <span>{{range}}</span>
+                {{#haspages}}
+                    {{#nexturl}}<a href="{{nexturl}}" aria-label="{{#str}}moderation_scripts_nextpage, gradereport_coifish{{/str}}">{{#str}}moderation_scripts_next, gradereport_coifish{{/str}} <span aria-hidden="true">›</span></a>{{/nexturl}}
+                    {{^nexturl}}<span class="coifish-mod-muted">{{#str}}moderation_scripts_next, gradereport_coifish{{/str}} <span aria-hidden="true">›</span></span>{{/nexturl}}
+                {{/haspages}}
+            </nav>
+            {{/hasscripts}}
+        </div>
+        {{#hasscripts}}
+            {{#table}}{{> gradereport_coifish/moderation_table }}{{/table}}
+            {{#haspages}}
+            <nav class="coifish-mod-page coifish-mod-bottom" aria-label="{{#str}}moderation_pages, gradereport_coifish{{/str}}">
+                {{#haspages}}
+                    {{#previousurl}}<a href="{{previousurl}}" aria-label="{{#str}}moderation_scripts_previouspage, gradereport_coifish{{/str}}"><span aria-hidden="true">‹</span> {{#str}}moderation_scripts_previous, gradereport_coifish{{/str}}</a>{{/previousurl}}
+                    {{^previousurl}}<span class="coifish-mod-muted"><span aria-hidden="true">‹</span> {{#str}}moderation_scripts_previous, gradereport_coifish{{/str}}</span>{{/previousurl}}
+                {{/haspages}}
+                <span>{{range}}</span>
+                {{#haspages}}
+                    {{#nexturl}}<a href="{{nexturl}}" aria-label="{{#str}}moderation_scripts_nextpage, gradereport_coifish{{/str}}">{{#str}}moderation_scripts_next, gradereport_coifish{{/str}} <span aria-hidden="true">›</span></a>{{/nexturl}}
+                    {{^nexturl}}<span class="coifish-mod-muted">{{#str}}moderation_scripts_next, gradereport_coifish{{/str}} <span aria-hidden="true">›</span></span>{{/nexturl}}
+                {{/haspages}}
+            </nav>
+            {{/haspages}}
+        {{/hasscripts}}
+        {{^hasscripts}}<p>{{#str}}moderation_scripts_empty, gradereport_coifish{{/str}}</p>{{/hasscripts}}
+    {{/any}}
+{{/scripts}}

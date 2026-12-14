@@ -1,0 +1,226 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template gradereport_coifish/moderation_report
+
+    The moderation section of the coordinator view: four spaces, one shown at a time.
+
+    Example context (json):
+    {
+        "actionurl": "#",
+        "courseid": 2,
+        "cmid": 5,
+        "space": "overview",
+        "hasactivities": true,
+        "hasmarking": true,
+        "activities": [
+            {
+                "cmid": 5,
+                "label": "Essay 1 (62 marked)",
+                "selected": true
+            }
+        ],
+        "spaces": [
+            {
+                "url": "#",
+                "label": "Overview",
+                "long": "",
+                "hascount": false,
+                "count": 0,
+                "current": true
+            },
+            {
+                "url": "#",
+                "label": "Scripts",
+                "long": "to check",
+                "hascount": true,
+                "count": 7,
+                "current": false
+            }
+        ],
+        "question": "How consistent is the marking, and what should I do next?",
+        "help": [
+            {
+                "term": "The yardstick",
+                "text": "Each marker is compared with advisory evaluations."
+            }
+        ],
+        "levelhelp": false,
+        "sample": {
+            "main": false,
+            "heading": "Compare on more scripts",
+            "text": "Some markers have fewer than 10 scripts with an evaluation.",
+            "button": "Evaluate 2 more marked scripts",
+            "explain": "This picks marked scripts at random.",
+            "confirm": "Evaluate 2 scripts",
+            "sesskey": "abc"
+        },
+        "overview": {
+            "compared": true,
+            "heading": "1 of 2 markers differs from the evaluations",
+            "text": "A difference is a reason to look again.",
+            "hasdiffer": true,
+            "markers": [
+                {
+                    "name": "Sam Marker",
+                    "url": "#",
+                    "text": "12 points lower, uneven",
+                    "plot": {
+                        "differs": true,
+                        "at": 26.2,
+                        "from": 26.2,
+                        "to": 50,
+                        "band": false
+                    }
+                }
+            ],
+            "notes": [
+                {
+                    "term": "Within 10 points, on average:",
+                    "names": "Ruth Adams"
+                }
+            ],
+            "tocheck": {
+                "heading": "Check 7 scripts",
+                "text": "Their marks and evaluations are far apart.",
+                "url": "#"
+            },
+            "sample": {
+                "main": false,
+                "heading": "Compare on more scripts",
+                "text": "Some markers have fewer than 10 scripts with an evaluation.",
+                "button": "Evaluate 2 more marked scripts"
+            },
+            "nothing": false,
+            "coverage": "56 of 62 marked scripts have an evaluation."
+        }
+    }
+}}
+<div id="coifish-mod" class="coifish-mod">
+    <div class="coifish-mod-head">
+        <h2 class="visually-hidden">{{#str}}moderation, gradereport_coifish{{/str}}</h2>
+        {{#hasactivities}}
+            <form method="get" action="{{actionurl}}" class="coifish-mod-activity">
+                <input type="hidden" name="id" value="{{courseid}}">
+                <input type="hidden" name="view" value="coordinator">
+                <input type="hidden" name="section" value="moderation">
+                <input type="hidden" name="space" value="{{space}}">
+                <label for="coifish-mod-activity">{{#str}}moderation_activity, gradereport_coifish{{/str}}</label>
+                <select id="coifish-mod-activity" name="cmid" class="form-select" onchange="this.form.submit();">
+                    {{#activities}}<option value="{{cmid}}" {{#selected}}selected{{/selected}}>{{label}}</option>{{/activities}}
+                </select>
+                <noscript><button class="btn btn-secondary btn-sm">{{#str}}moderation_show, gradereport_coifish{{/str}}</button></noscript>
+            </form>
+        {{/hasactivities}}
+        {{#hasmarking}}
+            <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-toggle="modal"
+                    data-bs-target="#coifish-mod-help">{{#str}}moderation_help, gradereport_coifish{{/str}}</button>
+        {{/hasmarking}}
+    </div>
+    {{^hasactivities}}<p>{{#str}}moderation_noactivities, gradereport_coifish{{/str}}</p>{{/hasactivities}}
+    {{#hasactivities}}{{^hasmarking}}<p>{{#str}}moderation_nomarking, gradereport_coifish{{/str}}</p>{{/hasmarking}}{{/hasactivities}}
+    {{#hasmarking}}
+        <nav aria-label="{{#str}}moderation_navigation, gradereport_coifish{{/str}}">
+            <ul class="coifish-mod-nav">
+                {{#spaces}}
+                    <li>
+                        <a href="{{url}}" {{#current}}aria-current="page"{{/current}}>
+                            <span>{{label}}{{#long}} <span class="coifish-mod-long">{{long}}</span>{{/long}}</span>
+                            {{#hascount}}<span class="coifish-mod-n">{{count}}</span>{{/hascount}}
+                        </a>
+                    </li>
+                {{/spaces}}
+            </ul>
+        </nav>
+        <p class="coifish-mod-why">{{question}}</p>
+        {{#overview}}{{> gradereport_coifish/moderation_overview }}{{/overview}}
+        {{> gradereport_coifish/moderation_markers }}
+        {{#criteria}}{{> gradereport_coifish/moderation_criteria }}{{/criteria}}
+        {{> gradereport_coifish/moderation_criterion }}
+        {{> gradereport_coifish/moderation_scripts }}
+    {{/hasmarking}}
+</div>
+{{#hasmarking}}
+        <div class="modal fade coifish-mod-modal" id="coifish-mod-help" tabindex="-1" aria-labelledby="coifish-mod-help-title" aria-hidden="true">
+            <div class="modal-dialog modal-lg modal-dialog-scrollable">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3 class="modal-title h5" id="coifish-mod-help-title">{{#str}}moderation_help, gradereport_coifish{{/str}}</h3>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                aria-label="{{#str}}closebuttontitle, core{{/str}}"></button>
+                    </div>
+                    <div class="modal-body">
+                        <dl>
+                            {{#help}}<dt>{{term}}</dt><dd>{{text}}</dd>{{/help}}
+                        </dl>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-primary" data-bs-dismiss="modal">{{#str}}closebuttontitle, core{{/str}}</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {{#levelhelp}}
+        <div class="modal fade coifish-mod-modal" id="coifish-mod-levels" tabindex="-1" aria-labelledby="coifish-mod-levels-title" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-scrollable">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3 class="modal-title h5" id="coifish-mod-levels-title">{{#str}}moderation_levels_title, gradereport_coifish{{/str}}</h3>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                aria-label="{{#str}}closebuttontitle, core{{/str}}"></button>
+                    </div>
+                    <div class="modal-body">
+                        <dl>
+                            {{#levels}}<dt>{{label}}</dt><dd>{{text}}</dd>{{/levels}}
+                        </dl>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-primary" data-bs-dismiss="modal">{{#str}}closebuttontitle, core{{/str}}</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {{/levelhelp}}
+    {{#sample}}
+        <div class="modal fade coifish-mod-modal" id="coifish-mod-sample" tabindex="-1" aria-labelledby="coifish-mod-sample-title" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-scrollable">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3 class="modal-title h5" id="coifish-mod-sample-title">{{#str}}moderation_sample_title, gradereport_coifish{{/str}}</h3>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                aria-label="{{#str}}closebuttontitle, core{{/str}}"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p class="mb-0">{{explain}}</p>
+                    </div>
+                    <div class="modal-footer">
+                        <form method="post" action="{{actionurl}}">
+                            <input type="hidden" name="id" value="{{courseid}}">
+                            <input type="hidden" name="view" value="coordinator">
+                            <input type="hidden" name="section" value="moderation">
+                            <input type="hidden" name="cmid" value="{{cmid}}">
+                            <input type="hidden" name="action" value="evaluatesample">
+                            <input type="hidden" name="sesskey" value="{{sesskey}}">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{{#str}}cancel, core{{/str}}</button>
+                            <button type="submit" class="btn btn-primary">{{confirm}}</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {{/sample}}
+{{/hasmarking}}

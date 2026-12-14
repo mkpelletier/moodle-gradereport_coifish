@@ -35,6 +35,7 @@ A Moodle grade report plugin that combines learning analytics with the Community
 - **Prescriptive recommendations** — Automated alerts for low engagement, unused analytics tools, slow grading, inactive facilitators, low feedback coverage, and generic feedback.
 - **Engagement breakdown chart** — Stacked bar chart showing weighted contribution of each engagement dimension per teacher.
 - **Transparent methodology** — Full documentation of indicators, weights, and benchmarks.
+- **Moderation of marking** (optional) — Compares the markers of an activity against advisory evaluations of the same scripts: which markers differ, on which criteria, and which scripts need a second look. Needs the plugin Teach Assist (`local_teachassist`) and the `viewmoderation` capability; without them nothing is shown.
 
 ## Research Foundations
 
@@ -86,7 +87,7 @@ Navigate to a course and select **CoIFish** from the gradebook report dropdown.
 
 - **Students** see their own grades, progress bars, self-regulation metrics, and CoI presence indicators.
 - **Teachers** see a summary of all students with cohort insights, risk analytics, and per-student diagnostic cards.
-- **Coordinators** (with the `viewcoordinator` capability) see teacher engagement analytics and recommendations.
+- **Coordinators** (with the `viewcoordinator` capability) see teacher engagement analytics and recommendations. With the `viewmoderation` capability, and Teach Assist in use in the course, they also see the moderation of marking.
 
 ## License
 

@@ -1,0 +1,204 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template gradereport_coifish/moderation_markers
+
+    The markers in name order, and one of them in full.
+
+    Example context (json):
+    {
+        "actionurl": "#",
+        "courseid": 2,
+        "cmid": 5,
+        "space": "markers",
+        "markers": {
+            "solo": false,
+            "list": [
+                {
+                    "id": 4,
+                    "url": "#",
+                    "name": "Sam Marker",
+                    "current": true,
+                    "differs": true,
+                    "offset": "12 below",
+                    "few": false,
+                    "plot": {
+                        "differs": true,
+                        "at": 26.2,
+                        "from": 26.2,
+                        "to": 50,
+                        "band": false
+                    },
+                    "criteria": "differs on 3 criteria",
+                    "option": "≠ Sam Marker: 12 below"
+                }
+            ],
+            "name": "Sam Marker",
+            "differs": true,
+            "few": false,
+            "fewtext": "",
+            "verdict": "12 points below the evaluations, on average, and uneven from script to script",
+            "marked": 12,
+            "mean": "57%",
+            "pairs": "On the 12 with an evaluation: average mark 57%, average evaluation 69%",
+            "plot": {
+                "differs": true,
+                "at": 26.2,
+                "from": 26.2,
+                "to": 50,
+                "band": {
+                    "from": 0,
+                    "to": 52
+                }
+            },
+            "scalelower": "25 points lower",
+            "scalehigher": "25 points higher",
+            "band": "The bar is the middle half of their scripts.",
+            "hascriteria": true,
+            "criteriaheading": "Differs on 3 of 6 criteria",
+            "criteriaunit": "Average per script, in levels",
+            "criteria": [
+                {
+                    "url": "#",
+                    "name": "Use of sources",
+                    "cell": {
+                        "text": "▼ 0.5",
+                        "label": "0.5 levels below the evaluations, differs",
+                        "shade": 11,
+                        "differs": true,
+                        "none": false
+                    }
+                }
+            ],
+            "hasevaluations": true,
+            "scriptsheading": "7 scripts to check",
+            "hasscripts": true,
+            "allurl": "#",
+            "alllabel": "See all 7",
+            "table": {
+                "full": false,
+                "rows": [
+                    {
+                        "name": "Lerato Naidoo",
+                        "groups": "Group B",
+                        "marker": "Sam Marker",
+                        "mark": "35%",
+                        "evaluation": "68%",
+                        "markat": 35,
+                        "evaluationat": 68,
+                        "from": 35,
+                        "to": 68,
+                        "difference": "33 below",
+                        "hasgaps": true,
+                        "manygaps": "",
+                        "gaps": "Use of sources",
+                        "evaluationurl": "#",
+                        "evaluationlabel": "Evaluation of Lerato Naidoo",
+                        "gradeurl": "#",
+                        "gradelabel": "Grade Lerato Naidoo",
+                        "full": false
+                    }
+                ]
+            }
+        }
+    }
+}}
+{{#markers}}
+<div class="coifish-mod-two {{#solo}}coifish-mod-solo{{/solo}}">
+    {{^solo}}
+        <nav aria-label="{{#str}}moderation_space_markers, gradereport_coifish{{/str}}">
+            <ul class="coifish-mod-list">
+                {{#list}}
+                    <li>
+                        <a href="{{url}}" {{#current}}aria-current="page"{{/current}}>
+                            <span>{{name}}{{#criteria}}<small>{{criteria}}</small>{{/criteria}}</span>
+                            {{#plot}}{{> gradereport_coifish/moderation_plot }}{{/plot}}{{^plot}}<span></span>{{/plot}}
+                            <span class="coifish-mod-num {{#differs}}coifish-mod-care{{/differs}}">
+                                {{#differs}}<span aria-hidden="true">≠</span>{{/differs}}
+                                {{offset}}{{#few}}<span class="visually-hidden">{{#str}}moderation_cell_few, gradereport_coifish{{/str}}</span>{{/few}}
+                            </span>
+                        </a>
+                    </li>
+                {{/list}}
+            </ul>
+        </nav>
+    {{/solo}}
+    <div>
+        {{^solo}}
+        <form method="get" action="{{actionurl}}" class="coifish-mod-pick">
+            <input type="hidden" name="id" value="{{courseid}}">
+            <input type="hidden" name="view" value="coordinator">
+            <input type="hidden" name="section" value="moderation">
+            <input type="hidden" name="cmid" value="{{cmid}}">
+            <input type="hidden" name="space" value="{{space}}">
+            <label class="visually-hidden" for="coifish-mod-marker">{{#str}}moderation_col_marker, gradereport_coifish{{/str}}</label>
+            <select id="coifish-mod-marker" name="marker" class="form-select" onchange="this.form.submit();">
+                {{#list}}<option value="{{id}}" {{#current}}selected{{/current}}>{{option}}</option>{{/list}}
+            </select>
+            <noscript><button class="btn btn-secondary btn-sm">{{#str}}moderation_show, gradereport_coifish{{/str}}</button></noscript>
+        </form>
+        {{/solo}}
+        <h3 class="coifish-mod-title">{{name}}</h3>
+        {{#few}}<p>{{fewtext}}</p>{{/few}}
+        {{^few}}
+            <p {{#differs}}class="coifish-mod-care"{{/differs}}>
+                {{#differs}}<span aria-hidden="true">≠</span>{{/differs}} {{verdict}}
+            </p>
+        {{/few}}
+        <ul class="coifish-mod-facts">
+            <li>{{#str}}moderation_marker_marked, gradereport_coifish{{/str}} <b>{{marked}}</b></li>
+            <li>{{#str}}moderation_marker_average, gradereport_coifish{{/str}} <b>{{mean}}</b></li>
+            {{#pairs}}<li>{{pairs}}</li>{{/pairs}}
+        </ul>
+        {{#plot}}
+            {{> gradereport_coifish/moderation_plot }}
+            <div class="coifish-mod-ends" aria-hidden="true">
+                <span>{{scalelower}}</span><span>{{#str}}moderation_scale_evaluations, gradereport_coifish{{/str}}</span><span>{{scalehigher}}</span>
+            </div>
+        {{/plot}}
+        {{#band}}<p class="coifish-mod-xs">{{band}}</p>{{/band}}
+        {{#hascriteria}}
+            <div class="coifish-mod-sec">
+                <h4>{{criteriaheading}}</h4>
+                <span class="coifish-mod-xs coifish-mod-muted">{{criteriaunit}}</span>
+            </div>
+            <ul class="coifish-mod-crits">
+                {{#criteria}}
+                    <li>
+                        <a href="{{url}}">
+                            <span>{{name}}</span>
+                            {{#cell}}
+                                <span class="coifish-mod-num {{#differs}}coifish-mod-care{{/differs}}">
+                                    <span aria-hidden="true">{{#differs}}≠ {{/differs}}{{text}}</span>
+                                    <span class="visually-hidden">{{label}}</span>
+                                </span>
+                            {{/cell}}
+                        </a>
+                    </li>
+                {{/criteria}}
+            </ul>
+        {{/hascriteria}}
+        {{#hasevaluations}}
+            <div class="coifish-mod-sec">
+                <h4>{{scriptsheading}}</h4>
+                {{#allurl}}<a class="coifish-mod-sm" href="{{allurl}}">{{alllabel}}</a>{{/allurl}}
+            </div>
+            {{#hasscripts}}{{#table}}{{> gradereport_coifish/moderation_table }}{{/table}}{{/hasscripts}}
+        {{/hasevaluations}}
+    </div>
+</div>
+{{/markers}}

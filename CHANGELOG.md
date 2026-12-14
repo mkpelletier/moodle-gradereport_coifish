@@ -1,5 +1,15 @@
 # Changelog
 
+## [2.16.0] - 2026-12-14
+
+The coordinator tab gains a second section: the moderation of marking, moved here from Teach Assist.
+
+### Added
+- **Moderation of marking, in the coordinator tab.** Compares the markers of an assignment or forum with each other, using the advisory evaluations of the same scripts as a common yardstick. Four spaces, shown one at a time: *Overview* (which markers differ, and what to do next), *Markers* (one marker in full), *Criteria* (a grid of criteria by markers, and the levels given for one criterion) and *Scripts to check* (every script whose mark and evaluation are far apart, eight to a page, with a filter by marker). A difference is presented as a reason to look again, not as a fault, and markers are never ranked. Nothing in it changes a grade.
+- The figures come from the optional plugin Teach Assist (`local_teachassist`). It needs Teach Assist 0.17.0 or later. Where it is not installed, not used in the course or not open to the user, the coordinator tab is exactly as before.
+- New capability `gradereport/coifish:viewmoderation`, for managers by default. It is needed on top of `gradereport/coifish:viewcoordinator`, because the section lists students' marks and compares named markers. On a site where Teach Assist had the report, every role with `local/teachassist:moderate` gets it during the upgrade, provided Teach Assist is not upgraded first.
+- The section follows the dark mode of Boost, Boost Union and the Simple course format.
+
 ## [2.15.0] - 2026-11-24
 
 The second step of the All participants redesign: missed due dates, one activity at a time.

@@ -1,0 +1,251 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template gradereport_coifish/moderation_criterion
+
+    One criterion: what each marker gave, and what the evaluations gave.
+
+    Example context (json):
+    {
+        "actionurl": "#",
+        "courseid": 2,
+        "cmid": 5,
+        "space": "criteria",
+        "criterion": {
+            "list": [
+                {
+                    "id": "12",
+                    "url": "#",
+                    "name": "Use of sources",
+                    "current": true,
+                    "differs": true,
+                    "count": 1,
+                    "countlabel": "1 marker differs",
+                    "option": "Use of sources (1 differs)"
+                }
+            ],
+            "allurl": "#",
+            "name": "Use of sources",
+            "caption": "Use of sources: how often each level was given",
+            "compared": true,
+            "differs": true,
+            "verdict": "1 of 2 markers differs from the evaluations",
+            "haslevels": true,
+            "levels": [
+                {
+                    "label": "0",
+                    "text": "None"
+                },
+                {
+                    "label": "5",
+                    "text": "Some"
+                },
+                {
+                    "label": "10",
+                    "text": "Many"
+                }
+            ],
+            "longlevels": false,
+            "shortlevels": true,
+            "max": "10",
+            "hasevaluations": true,
+            "rows": [
+                {
+                    "name": "Sam Marker",
+                    "iseval": false,
+                    "counts": [
+                        {
+                            "count": 2,
+                            "share": 17
+                        },
+                        {
+                            "count": 6,
+                            "share": 50
+                        },
+                        {
+                            "count": 4,
+                            "share": 33
+                        }
+                    ],
+                    "cell": {
+                        "text": "▼ 0.5",
+                        "label": "0.5 levels below the evaluations, differs",
+                        "shade": 11,
+                        "differs": true,
+                        "none": false
+                    }
+                },
+                {
+                    "name": "Evaluations, all",
+                    "iseval": true,
+                    "counts": [
+                        {
+                            "count": 1,
+                            "share": 8
+                        },
+                        {
+                            "count": 5,
+                            "share": 42
+                        },
+                        {
+                            "count": 6,
+                            "share": 50
+                        }
+                    ]
+                }
+            ],
+            "foot": "Numbers count every script marked."
+        }
+    }
+}}
+{{#criterion}}
+<div class="coifish-mod-two coifish-mod-narrow">
+    <nav aria-label="{{#str}}moderation_space_criteria, gradereport_coifish{{/str}}">
+        <ul class="coifish-mod-list">
+            <li><a href="{{allurl}}"><span><span aria-hidden="true">‹</span> {{#str}}moderation_allcriteria, gradereport_coifish{{/str}}</span></a></li>
+            {{#list}}
+                <li>
+                    <a href="{{url}}" {{#current}}aria-current="page"{{/current}}>
+                        <span>{{name}}</span>
+                        {{#differs}}
+                            <span class="coifish-mod-num coifish-mod-care">
+                                <span aria-hidden="true">≠ {{count}}</span><span class="visually-hidden">{{countlabel}}</span>
+                            </span>
+                        {{/differs}}
+                    </a>
+                </li>
+            {{/list}}
+        </ul>
+    </nav>
+    <div>
+        <form method="get" action="{{actionurl}}" class="coifish-mod-pick">
+            <input type="hidden" name="id" value="{{courseid}}">
+            <input type="hidden" name="view" value="coordinator">
+            <input type="hidden" name="section" value="moderation">
+            <input type="hidden" name="cmid" value="{{cmid}}">
+            <input type="hidden" name="space" value="{{space}}">
+            <p class="coifish-mod-sm"><a href="{{allurl}}"><span aria-hidden="true">‹</span> {{#str}}moderation_allcriteria, gradereport_coifish{{/str}}</a></p>
+            <label class="visually-hidden" for="coifish-mod-criterion">{{#str}}moderation_col_criterion, gradereport_coifish{{/str}}</label>
+            <select id="coifish-mod-criterion" name="criterion" class="form-select" onchange="this.form.submit();">
+                {{#list}}<option value="{{id}}" {{#current}}selected{{/current}}>{{option}}</option>{{/list}}
+            </select>
+            <noscript><button class="btn btn-secondary btn-sm">{{#str}}moderation_show, gradereport_coifish{{/str}}</button></noscript>
+        </form>
+        <h3 class="coifish-mod-title">{{name}}</h3>
+        {{#verdict}}
+            <p class="coifish-mod-verdict {{#differs}}coifish-mod-care{{/differs}}{{^differs}}coifish-mod-muted{{/differs}}">
+                {{#differs}}<span aria-hidden="true">≠</span>{{/differs}} {{verdict}}
+            </p>
+        {{/verdict}}
+        {{#haslevels}}
+            <table class="table-reboot coifish-mod-strip">
+                <caption class="visually-hidden">{{caption}}</caption>
+                <thead>
+                    <tr>
+                        <th scope="col" class="coifish-mod-first">{{#str}}moderation_col_marker, gradereport_coifish{{/str}}</th>
+                        {{#levels}}<th scope="col">{{label}}</th>{{/levels}}
+                        {{#compared}}
+                            <th scope="col" class="coifish-mod-last">
+                                {{#str}}moderation_col_difference, gradereport_coifish{{/str}}<span class="coifish-mod-sub">{{#str}}moderation_unit_levels, gradereport_coifish{{/str}}</span>
+                            </th>
+                        {{/compared}}
+                    </tr>
+                </thead>
+                <tbody>
+                    {{#rows}}
+                        <tr {{#iseval}}class="coifish-mod-eval"{{/iseval}}>
+                            <th scope="row">{{#iseval}}<span aria-hidden="true">◆</span> {{/iseval}}{{name}}</th>
+                            {{#counts}}<td style="--shade: {{share}}%">{{count}}</td>{{/counts}}
+                            {{#compared}}
+                                {{#iseval}}<td class="coifish-mod-open"></td>{{/iseval}}
+                                {{^iseval}}{{#cell}}
+                                    <td class="coifish-mod-open">
+                                        <span class="coifish-mod-num {{#differs}}coifish-mod-care{{/differs}}">
+                                            <span aria-hidden="true">{{#differs}}≠ {{/differs}}{{text}}</span>
+                                            <span class="visually-hidden">{{label}}</span>
+                                        </span>
+                                    </td>
+                                {{/cell}}{{/iseval}}
+                            {{/compared}}
+                        </tr>
+                    {{/rows}}
+                </tbody>
+            </table>
+            {{#longlevels}}
+                <button type="button" class="btn btn-outline-secondary btn-sm coifish-mod-levels"
+                        data-bs-toggle="modal" data-bs-target="#coifish-mod-levels">{{#str}}moderation_levels_title, gradereport_coifish{{/str}}</button>
+            {{/longlevels}}
+            {{#shortlevels}}
+                <p class="coifish-mod-xs coifish-mod-muted coifish-mod-foot">
+                    {{#str}}moderation_levels, gradereport_coifish{{/str}} {{#levels}}<span class="coifish-mod-level"><b>{{label}}</b> {{text}}</span> {{/levels}}
+                </p>
+            {{/shortlevels}}
+        {{/haslevels}}
+        {{^haslevels}}
+            <table class="table-reboot coifish-mod-strip coifish-mod-score">
+                <caption class="visually-hidden">{{caption}}</caption>
+                <thead>
+                    <tr>
+                        <th scope="col" class="coifish-mod-first">{{#str}}moderation_col_marker, gradereport_coifish{{/str}}</th>
+                        <th scope="col" class="coifish-mod-wide">
+                            <span class="visually-hidden">{{#str}}moderation_col_scale, gradereport_coifish{{/str}}</span>
+                            <span class="coifish-mod-ends" aria-hidden="true"><span>0</span><span>{{max}}</span></span>
+                        </th>
+                        <th scope="col"><span aria-hidden="true">●</span> {{#str}}moderation_col_average, gradereport_coifish{{/str}}</th>
+                        <th scope="col"><span aria-hidden="true">◆</span> {{#str}}moderation_col_evaluation, gradereport_coifish{{/str}}</th>
+                        <th scope="col" class="coifish-mod-middle">{{#str}}moderation_col_middle, gradereport_coifish{{/str}}</th>
+                        {{#compared}}
+                            <th scope="col" class="coifish-mod-last">
+                                {{#str}}moderation_col_difference, gradereport_coifish{{/str}}<span class="coifish-mod-sub">{{#str}}moderation_unit_points, gradereport_coifish{{/str}}</span>
+                            </th>
+                        {{/compared}}
+                    </tr>
+                </thead>
+                <tbody>
+                    {{#rows}}
+                        <tr>
+                            <th scope="row">{{name}}</th>
+                            <td class="coifish-mod-open">
+                                {{#hasscores}}
+                                    <span class="coifish-mod-plot" aria-hidden="true">
+                                        {{#band}}<i class="coifish-mod-band" style="--from: {{from}}%; --to: {{to}}%"></i>{{/band}}
+                                        {{#evaluation}}<i class="coifish-mod-diamond" style="--from: {{at}}%"></i>{{/evaluation}}
+                                        <i class="coifish-mod-dot" style="--from: {{at}}%"></i>
+                                    </span>
+                                {{/hasscores}}
+                            </td>
+                            <td class="coifish-mod-open">{{mean}}</td>
+                            <td class="coifish-mod-open">{{evalmean}}</td>
+                            <td class="coifish-mod-open coifish-mod-middle">{{middle}}</td>
+                            {{#compared}}{{#cell}}
+                                    <td class="coifish-mod-open">
+                                        <span class="coifish-mod-num {{#differs}}coifish-mod-care{{/differs}}">
+                                            <span aria-hidden="true">{{#differs}}≠ {{/differs}}{{text}}</span>
+                                            <span class="visually-hidden">{{label}}</span>
+                                        </span>
+                                    </td>
+                                {{/cell}}{{/compared}}
+                        </tr>
+                    {{/rows}}
+                </tbody>
+            </table>
+            <p class="coifish-mod-xs coifish-mod-muted coifish-mod-foot">{{#str}}moderation_criterion_scores_key, gradereport_coifish{{/str}}</p>
+        {{/haslevels}}
+        <p class="coifish-mod-xs coifish-mod-muted coifish-mod-foot">{{foot}}</p>
+    </div>
+</div>
+{{/criterion}}

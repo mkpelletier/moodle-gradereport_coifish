@@ -34,6 +34,7 @@ $showhidden    = optional_param('showhidden', 0, PARAM_BOOL);
 $runningtotal  = optional_param('runningtotal', 1, PARAM_BOOL);
 $togglewidgets = optional_param('togglewidgets', 0, PARAM_BOOL);
 $viewparam     = optional_param('view', '', PARAM_ALPHA);
+$section       = optional_param('section', '', PARAM_ALPHA);
 
 // Authentication and authorisation.
 $course = get_course($courseid);
@@ -130,6 +131,42 @@ if (
     $userid = 0;
 }
 
+// Moderation section of the coordinator view: needs its own capability, and the optional plugin Teach Assist.
+$moderation = null;
+if ($viewparam === 'coordinator' && $canviewcoordinator && $canviewall) {
+    if (has_capability('gradereport/coifish:viewmoderation', $context)) {
+        $moderation = \gradereport_coifish\moderation_source::for_course($courseid, (int) $USER->id);
+    }
+    if ($section === 'moderation' && $moderation !== null) {
+        $moderationreport = new \gradereport_coifish\output\moderation_report(
+            $moderation,
+            $courseid,
+            optional_param('cmid', 0, PARAM_INT),
+            optional_param('space', 'overview', PARAM_ALPHA),
+            optional_param('marker', 0, PARAM_INT),
+            optional_param('criterion', '', PARAM_ALPHANUMEXT),
+            optional_param('page', 0, PARAM_INT)
+        );
+        if (optional_param('action', '', PARAM_ALPHA) === 'evaluatesample' && $moderationreport->get_cmid()) {
+            require_sesskey();
+            $queued = $moderation->evaluate_sample($moderationreport->get_cmid());
+            redirect(
+                $moderationreport->url([], false),
+                $queued['count'] === 1 && $queued['status'] === 'queued'
+                    ? get_string('moderation_sample_queued_one', 'gradereport_coifish')
+                    : get_string('moderation_sample_' . $queued['status'], 'gradereport_coifish', $queued['count']),
+                null,
+                $queued['status'] === 'queued'
+                    ? \core\output\notification::NOTIFY_SUCCESS
+                    : \core\output\notification::NOTIFY_WARNING
+            );
+        }
+        $PAGE->set_url($moderationreport->url([], false));
+    } else {
+        $section = '';
+    }
+}
+
 // Instantiate the report.
 $report = new \gradereport_coifish\report($courseid, $gpr, $context, $userid, $groupid, $showhidden);
 
@@ -154,12 +191,29 @@ if ($canviewall) {
 
 // Render the appropriate view.
 if ($viewparam === 'coordinator' && $canviewcoordinator && $canviewall) {
-    // Coordinator view: teacher engagement analytics.
-    $coordinatorreport = new \gradereport_coifish\output\coordinator_report($report);
-    echo $OUTPUT->render_from_template(
-        'gradereport_coifish/coordinator_report',
-        $coordinatorreport->export_for_template($OUTPUT)
-    );
+    // The sections are offered only when there is more than one.
+    if ($moderation !== null) {
+        $sectionurl = new moodle_url('/grade/report/coifish/index.php', ['id' => $courseid, 'view' => 'coordinator']);
+        echo $OUTPUT->render_from_template('gradereport_coifish/coordinator_sections', [
+            'ismoderation' => $section === 'moderation',
+            'engagementurl' => $sectionurl->out(false),
+            'moderationurl' => (new moodle_url($sectionurl, ['section' => 'moderation']))->out(false),
+        ]);
+    }
+    if ($section === 'moderation') {
+        // Coordinator view: how the markers of an activity compare.
+        echo $OUTPUT->render_from_template(
+            'gradereport_coifish/moderation_report',
+            $moderationreport->export_for_template($OUTPUT)
+        );
+    } else {
+        // Coordinator view: teacher engagement analytics.
+        $coordinatorreport = new \gradereport_coifish\output\coordinator_report($report);
+        echo $OUTPUT->render_from_template(
+            'gradereport_coifish/coordinator_report',
+            $coordinatorreport->export_for_template($OUTPUT)
+        );
+    }
 } else if ($userid > 0) {
     // Single-user detailed report (student view, or teacher drill-down).
     $canviewhidden = has_capability('moodle/grade:viewhidden', $context);

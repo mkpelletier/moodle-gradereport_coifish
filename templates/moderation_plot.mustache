@@ -1,0 +1,36 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template gradereport_coifish/moderation_plot
+
+    Where a marker sits against the evaluations, which are the line in the middle. The same is always given in words beside it.
+
+    Example context (json):
+    {
+        "differs": true,
+        "at": 26.2,
+        "from": 26.2,
+        "to": 50,
+        "band": false
+    }
+}}
+<span class="coifish-mod-plot {{#differs}}coifish-mod-differs{{/differs}}" aria-hidden="true">
+    <i class="coifish-mod-zero"></i>
+    {{#band}}<i class="coifish-mod-band" style="--from: {{from}}%; --to: {{to}}%"></i>{{/band}}
+    <i class="coifish-mod-stem" style="--from: {{from}}%; --to: {{to}}%"></i>
+    <i class="coifish-mod-dot" style="--from: {{at}}%"></i>
+</span>
