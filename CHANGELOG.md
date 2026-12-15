@@ -1,5 +1,15 @@
 # Changelog
 
+## [2.16.1] - 2026-12-15
+
+Dark mode across the whole report, not only the moderation section.
+
+### Fixed
+- **Illegible cards and text in dark mode, notably with the Simple course format.** The report's panels, cards, chips, bars and muted text were drawn in fixed light-theme colours, so in dark mode they stayed white under light text, or turned dark under dark text. They are now built from Bootstrap's colour variables, which Boost and Boost Union switch for dark mode, and coloured text (green, red, amber, blue and the report's own green) gets lighter shades in dark mode. Light mode looks as before.
+- **The Simple course format's dark mode** leaves Bootstrap's variables light, so the report now gives them the format's dark palette itself: on the report's pages, on the report shown in a user's course profile, and in the student pulse on the course page. Cards and dialogs sit one step lighter than the page, as in the format, and links, buttons and chips are no longer washed out by the format's link brightening.
+- **Bootstrap pieces that stay light in dark mode:** table header rows (`table-light`), highlighted table rows, green / red / blue text, the self-regulation explanation panels (`bg-light`, now `bg-body-tertiary`) and close buttons.
+- **The risk quadrant chart** drew its threshold lines, quadrant labels, axis titles and grid in black; they now follow the page's text colour. The sociogram's links and node rims likewise.
+
 ## [2.16.0] - 2026-12-14
 
 The coordinator tab gains a second section: the moderation of marking, moved here from Teach Assist.

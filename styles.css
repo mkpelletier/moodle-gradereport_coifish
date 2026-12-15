@@ -6,10 +6,33 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+/* Colours. Surfaces, borders and neutral text come from Bootstrap's variables, which Boost and Boost Union switch for
+   dark mode. Coloured text cannot: the hues that read on white are too dark on a dark page. Those are the inks below,
+   given lighter values for dark mode at the end of this file. Fills (bars, dots, chips with white text) keep their
+   hues in both modes. */
+
+:root {
+    --coifish-success-ink: #198754;
+    --coifish-success-deep: #146c43;
+    --coifish-primary-ink: #0d6efd;
+    --coifish-info-deep: #084298;
+    --coifish-danger-ink: #dc3545;
+    --coifish-danger-deep: #842029;
+    --coifish-fail-ink: #a50e1c;
+    --coifish-orange-ink: #fd7e14;
+    --coifish-risk-ink: #e65100;
+    --coifish-warning-deep: #6c3b00;
+    --coifish-warning-text: #856404;
+    --coifish-borderline-ink: #7a4b00;
+    --coifish-gold-ink: #d4a017;
+    --coifish-brand-ink: #0d553f;
+    --coifish-purple-ink: #6f42c1;
+}
+
 /* Grade Tracker report styles. */
 
 .gradereport-coifish .gradeoverview-category-header {
-    border-bottom: 2px solid #dee2e6;
+    border-bottom: 2px solid var(--bs-border-color);
     padding-bottom: 0.5rem;
     font-size: 1.1rem;
 }
@@ -25,13 +48,13 @@
 
 .gradereport-coifish .text-muted td,
 .gradereport-coifish tr.text-muted td {
-    color: #495057;
+    color: var(--bs-secondary-color);
     font-style: italic;
 }
 
 .gradereport-coifish .gradeoverview-category td a {
     text-decoration: none;
-    color: #0d553f;
+    color: var(--coifish-brand-ink);
     font-weight: 500;
 }
 
@@ -56,14 +79,14 @@
 .gradereport-coifish td.gradeoverview-fail,
 .gradereport-coifish tr.gradeoverview-fail > th,
 .gradereport-coifish tr.gradeoverview-fail > td {
-    color: #a50e1c;
+    color: var(--coifish-fail-ink);
     font-weight: 700;
 }
 
 .gradereport-coifish td.gradeoverview-borderline,
 .gradereport-coifish tr.gradeoverview-borderline > th,
 .gradereport-coifish tr.gradeoverview-borderline > td {
-    color: #7a4b00;
+    color: var(--coifish-borderline-ink);
     font-weight: 700;
 }
 
@@ -111,7 +134,7 @@
     position: relative;
     display: flex;
     height: 28px;
-    background: #e9ecef;
+    background: var(--bs-secondary-bg);
     border-radius: 6px;
     overflow: hidden;
 }
@@ -167,7 +190,7 @@
 
 .gradereport-coifish .gradetracker-running-percentage,
 .gradetracker-running-percentage.text-primary {
-    color: #0d6efd;
+    color: var(--coifish-primary-ink);
 }
 
 /* Threshold markers — positioned in the wrapper OUTSIDE the overflow:hidden bar. */
@@ -226,17 +249,17 @@
 }
 
 .gradetracker-threshold-pass::before {
-    color: #198754;
+    color: var(--coifish-success-ink);
     background: rgba(25, 135, 84, 0.1);
 }
 
 .gradetracker-threshold-merit::before {
-    color: #0d6efd;
+    color: var(--coifish-primary-ink);
     background: rgba(13, 110, 253, 0.1);
 }
 
 .gradetracker-threshold-distinction::before {
-    color: #d4a017;
+    color: var(--coifish-gold-ink);
     background: rgba(212, 160, 23, 0.12);
 }
 
@@ -280,7 +303,7 @@
 
 .gradetracker-ring-bg {
     fill: none;
-    stroke: #e9ecef;
+    stroke: var(--bs-secondary-bg);
     stroke-width: 3;
 }
 
@@ -294,7 +317,7 @@
 }
 
 .gradetracker-ring-text {
-    fill: #495057;
+    fill: color-mix(in srgb, var(--bs-body-color) 85%, var(--bs-body-bg));
     font-size: 9px;
     text-anchor: middle;
     font-weight: 600;
@@ -317,14 +340,14 @@
     align-items: center;
     gap: 4px;
     font-size: 0.85em;
-    color: #6c757d;
+    color: var(--bs-secondary-color);
 }
 
 .gradetracker-legend-line {
     display: inline-block;
     width: 14px;
     height: 3px;
-    background: rgba(0, 0, 0, 0.7);
+    background: color-mix(in srgb, var(--bs-body-color) 70%, transparent);
     vertical-align: middle;
 }
 
@@ -362,13 +385,13 @@
 
 /* Goal planner. */
 .gradetracker-goal-planner {
-    border-top: 1px solid #dee2e6;
+    border-top: 1px solid var(--bs-border-color);
     padding-top: 1rem;
 }
 
 .gradetracker-goal-planner-title {
     font-weight: 600;
-    color: #495057;
+    color: color-mix(in srgb, var(--bs-body-color) 85%, var(--bs-body-bg));
 }
 
 .gradetracker-goal-card {
@@ -376,8 +399,8 @@
     max-width: 220px;
     padding: 1rem;
     border-radius: 8px;
-    border: 1px solid #dee2e6;
-    background: #fff;
+    border: 1px solid var(--bs-border-color);
+    background: var(--bs-body-bg);
     text-align: center;
     transition: transform 200ms ease, box-shadow 200ms ease;
 }
@@ -392,7 +415,7 @@
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    color: #6c757d;
+    color: var(--bs-secondary-color);
     margin-bottom: 0.5rem;
 }
 
@@ -405,7 +428,7 @@
 
 .gradetracker-goal-card-message {
     font-size: 0.8em;
-    color: #6c757d;
+    color: var(--bs-secondary-color);
     line-height: 1.3;
 }
 
@@ -416,7 +439,7 @@
 }
 
 .gradetracker-goal-achieved .gradetracker-goal-card-value {
-    color: #198754;
+    color: var(--coifish-success-ink);
 }
 
 .gradetracker-goal-check {
@@ -448,7 +471,7 @@
 }
 
 .gradetracker-goal-missed .gradetracker-goal-card-value {
-    color: #6c757d;
+    color: var(--bs-secondary-color);
 }
 
 /* Achievable but not yet met — colour the number based on difficulty. */
@@ -459,7 +482,7 @@
 /* ── Gamification widgets ── */
 
 .gradetracker-widgets {
-    border-top: 1px solid #dee2e6;
+    border-top: 1px solid var(--bs-border-color);
     padding-top: 1rem;
 }
 
@@ -468,8 +491,8 @@
     max-width: 200px;
     padding: 1rem;
     border-radius: 10px;
-    border: 1px solid #dee2e6;
-    background: #fff;
+    border: 1px solid var(--bs-border-color);
+    background: var(--bs-body-bg);
     text-align: center;
     transition: transform 200ms ease, box-shadow 200ms ease;
 }
@@ -489,7 +512,7 @@
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    color: #6c757d;
+    color: var(--bs-secondary-color);
     margin-bottom: 0.6rem;
 }
 
@@ -502,19 +525,19 @@
 
 .gradetracker-widget-sub {
     font-size: 0.8em;
-    color: #6c757d;
+    color: var(--bs-secondary-color);
     line-height: 1.3;
 }
 
 .gradetracker-widget-footnote {
     font-size: 0.7em;
-    color: #adb5bd;
+    color: var(--bs-tertiary-color);
     margin-top: 0.4rem;
 }
 
 /* Overall percentile. */
 .gradetracker-widget-overall .gradetracker-widget-hero {
-    color: #0d6efd;
+    color: var(--coifish-primary-ink);
 }
 
 /* Nearest neighbours. */
@@ -539,11 +562,11 @@
 
 /* Improvement. */
 .gradetracker-widget-improvement .gradetracker-widget-hero.text-success {
-    color: #198754;
+    color: var(--coifish-success-ink);
 }
 
 .gradetracker-widget-improvement .gradetracker-widget-hero.text-danger {
-    color: #dc3545;
+    color: var(--coifish-danger-ink);
 }
 
 /* Trend sparkline. */
@@ -562,7 +585,7 @@
 }
 
 .gradetracker-trend-up {
-    color: #198754;
+    color: var(--coifish-success-ink);
 }
 
 .gradetracker-trend-up::before {
@@ -570,7 +593,7 @@
 }
 
 .gradetracker-trend-down {
-    color: #dc3545;
+    color: var(--coifish-danger-ink);
 }
 
 .gradetracker-trend-down::before {
@@ -578,7 +601,7 @@
 }
 
 .gradetracker-trend-steady {
-    color: #6c757d;
+    color: var(--bs-secondary-color);
 }
 
 .gradetracker-trend-steady::before {
@@ -598,18 +621,18 @@
 }
 
 .gradetracker-streak-active .gradetracker-streak-number {
-    color: #fd7e14;
+    color: var(--coifish-orange-ink);
 }
 
 .gradetracker-streak-zero {
-    color: #adb5bd;
+    color: var(--bs-tertiary-color);
 }
 
 /* Milestone badges grid. */
 .gradetracker-badge-count {
     font-weight: 400;
     font-size: 0.9em;
-    color: #adb5bd;
+    color: var(--bs-tertiary-color);
     margin-left: 0.3em;
 }
 
@@ -644,8 +667,8 @@
 }
 
 .gradetracker-badge-locked {
-    background: #e9ecef;
-    color: #adb5bd;
+    background: var(--bs-secondary-bg);
+    color: var(--bs-tertiary-color);
 }
 
 /* Unlock message. */
@@ -679,7 +702,7 @@
 }
 
 .gradetracker-feedback-details {
-    background: #f8f9fa;
+    background: var(--bs-tertiary-bg);
     border-radius: 8px;
     padding: 0.75rem 1rem;
 }
@@ -692,7 +715,7 @@
     display: flex;
     align-items: center;
     padding: 0.3rem 0;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    border-bottom: 1px solid var(--bs-border-color-translucent);
 }
 
 .gradetracker-feedback-item:last-child {
@@ -717,7 +740,7 @@
 }
 
 .gradetracker-feedback-viewed .gradetracker-feedback-link {
-    color: #6c757d;
+    color: var(--bs-secondary-color);
 }
 
 /* ── Risk state and action messages ── */
@@ -728,11 +751,11 @@
 }
 
 .gradetracker-widget-risk .gradetracker-widget-header {
-    color: #e65100;
+    color: var(--coifish-risk-ink);
 }
 
 .gradetracker-risk-icon {
-    color: #fd7e14;
+    color: var(--coifish-orange-ink);
     font-size: 0.9em;
 }
 
@@ -743,14 +766,14 @@
     border-radius: 6px;
     font-size: 0.72em;
     line-height: 1.4;
-    color: #6c3b00;
+    color: var(--coifish-warning-deep);
     text-align: left;
     border-left: 2px solid #fd7e14;
 }
 
 .gradetracker-widget-guidance {
     background: rgba(13, 110, 253, 0.06);
-    color: #084298;
+    color: var(--coifish-info-deep);
     border-left-color: #0d6efd;
 }
 
@@ -762,15 +785,15 @@
 /* ── Self-regulation tracker ── */
 
 .gradetracker-selfregulation-strong {
-    color: #198754;
+    color: var(--coifish-success-ink);
 }
 
 .gradetracker-selfregulation-moderate {
-    color: #0d6efd;
+    color: var(--coifish-primary-ink);
 }
 
 .gradetracker-selfregulation-low {
-    color: #fd7e14;
+    color: var(--coifish-orange-ink);
 }
 
 .gradetracker-selfreg-hero {
@@ -794,15 +817,15 @@
 /* ── Consistency tracker ── */
 
 .gradetracker-consistency-excellent {
-    color: #198754;
+    color: var(--coifish-success-ink);
 }
 
 .gradetracker-consistency-good {
-    color: #0d6efd;
+    color: var(--coifish-primary-ink);
 }
 
 .gradetracker-consistency-needswork {
-    color: #fd7e14;
+    color: var(--coifish-orange-ink);
 }
 
 .gradetracker-consistency-timeline {
@@ -833,31 +856,31 @@
 /* ── Early bird ── */
 
 .gradetracker-earlybird-ahead {
-    color: #198754;
+    color: var(--coifish-success-ink);
 }
 
 .gradetracker-earlybird-ontrack {
-    color: #0d6efd;
+    color: var(--coifish-primary-ink);
 }
 
 .gradetracker-earlybird-close {
-    color: #fd7e14;
+    color: var(--coifish-orange-ink);
 }
 
 .gradetracker-earlybird-behind {
-    color: #dc3545;
+    color: var(--coifish-danger-ink);
 }
 
 /* ── Community of Inquiry (COI) widgets ── */
 
 .gradetracker-coi-section {
-    border-top: 1px solid #dee2e6;
+    border-top: 1px solid var(--bs-border-color);
     padding-top: 1rem;
 }
 
 .gradetracker-coi-title {
     font-weight: 600;
-    color: #495057;
+    color: color-mix(in srgb, var(--bs-body-color) 85%, var(--bs-body-bg));
 }
 
 .gradetracker-coi-widgets {
@@ -869,7 +892,7 @@
 .gradetracker-coi-widget {
     flex: 1 1 160px;
     max-width: 220px;
-    border-left: 3px solid #dee2e6;
+    border-left: 3px solid var(--bs-border-color);
     position: relative;
 }
 
@@ -918,7 +941,7 @@
 
 /* Border colour matches the level. */
 .gradetracker-coi-none {
-    border-left-color: #e9ecef;
+    border-left-color: var(--bs-secondary-bg);
 }
 
 .gradetracker-coi-emerging {
@@ -945,12 +968,12 @@
     justify-content: center;
     margin-top: 0.5rem;
     font-size: 0.75em;
-    color: #6c757d;
+    color: var(--bs-secondary-color);
 }
 
 .gradetracker-coi-breakdown-count {
     font-weight: 700;
-    color: #495057;
+    color: color-mix(in srgb, var(--bs-body-color) 85%, var(--bs-body-bg));
 }
 
 /* COI feedback loop ring. */
@@ -966,41 +989,41 @@
 }
 
 .gradetracker-intervention-timeline .gradetracker-intervention-timeline-item .border-start {
-    border-color: #dee2e6;
+    border-color: var(--bs-border-color);
 }
 
 /* ── Longitudinal profile ── */
 
 .gradetracker-longitudinal-profile {
-    border: 1px solid #dee2e6;
+    border: 1px solid var(--bs-border-color);
     border-radius: 8px;
     padding: 1rem;
-    background: #f8f9fa;
+    background: var(--bs-tertiary-bg);
 }
 
 .gradetracker-profile-rec {
-    border-left: 3px solid #dee2e6;
-    background: #fff;
+    border-left: 3px solid var(--bs-border-color);
+    background: var(--bs-body-bg);
 }
 
 .gradetracker-profile-rec-danger {
     border-left-color: #dc3545;
-    background: #fff5f5;
+    background: color-mix(in srgb, var(--bs-danger) 5%, var(--bs-body-bg));
 }
 
 .gradetracker-profile-rec-warning {
     border-left-color: #ffc107;
-    background: #fffdf0;
+    background: color-mix(in srgb, var(--bs-warning) 6%, var(--bs-body-bg));
 }
 
 .gradetracker-profile-rec-success {
     border-left-color: #198754;
-    background: #f0fdf4;
+    background: color-mix(in srgb, var(--bs-success) 6%, var(--bs-body-bg));
 }
 
 .gradetracker-profile-rec-info {
     border-left-color: #0dcaf0;
-    background: #f0faff;
+    background: color-mix(in srgb, var(--bs-info) 6%, var(--bs-body-bg));
 }
 
 /* ── Teacher Insights view ── */
@@ -1014,7 +1037,7 @@
 /* Risk summary header. */
 .gradetracker-insights-header {
     border-radius: 8px;
-    border-left: 4px solid #dee2e6;
+    border-left: 4px solid var(--bs-border-color);
 }
 
 .gradetracker-risk-healthy {
@@ -1023,7 +1046,7 @@
 }
 
 .gradetracker-risk-healthy .gradetracker-insights-risk-icon {
-    color: #198754;
+    color: var(--coifish-success-ink);
 }
 
 .gradetracker-risk-moderate {
@@ -1032,7 +1055,7 @@
 }
 
 .gradetracker-risk-moderate .gradetracker-insights-risk-icon {
-    color: #fd7e14;
+    color: var(--coifish-orange-ink);
 }
 
 .gradetracker-risk-high {
@@ -1041,7 +1064,7 @@
 }
 
 .gradetracker-risk-high .gradetracker-insights-risk-icon {
-    color: #dc3545;
+    color: var(--coifish-danger-ink);
 }
 
 /* Quick stats chips. */
@@ -1051,19 +1074,19 @@
     gap: 0.4rem;
     padding: 0.35rem 0.75rem;
     border-radius: 20px;
-    background: #f8f9fa;
-    border: 1px solid #dee2e6;
+    background: var(--bs-tertiary-bg);
+    border: 1px solid var(--bs-border-color);
     font-size: 0.85em;
 }
 
 .gradetracker-stat-label {
-    color: #6c757d;
+    color: var(--bs-secondary-color);
     font-weight: 500;
 }
 
 .gradetracker-stat-value {
     font-weight: 700;
-    color: #212529;
+    color: var(--bs-body-color);
 }
 
 .gradetracker-stat-risk {
@@ -1072,13 +1095,13 @@
 }
 
 .gradetracker-stat-risk .gradetracker-stat-value {
-    color: #dc3545;
+    color: var(--coifish-danger-ink);
 }
 
 /* Diagnostic insight cards. */
 .gradetracker-insight-card {
     border-radius: 8px;
-    border: 1px solid #dee2e6;
+    border: 1px solid var(--bs-border-color);
     overflow: hidden;
 }
 
@@ -1106,7 +1129,7 @@
 /* Danger severity card. */
 .gradetracker-insight-danger .gradetracker-insight-card-header {
     background: rgba(220, 53, 69, 0.08);
-    color: #842029;
+    color: var(--coifish-danger-deep);
     border-bottom: 1px solid rgba(220, 53, 69, 0.15);
 }
 
@@ -1115,13 +1138,13 @@
 }
 
 .gradetracker-insight-danger .gradetracker-insight-action {
-    color: #842029;
+    color: var(--coifish-danger-deep);
 }
 
 /* Warning severity card. */
 .gradetracker-insight-warning .gradetracker-insight-card-header {
     background: rgba(253, 126, 20, 0.08);
-    color: #6c3b00;
+    color: var(--coifish-warning-deep);
     border-bottom: 1px solid rgba(253, 126, 20, 0.15);
 }
 
@@ -1130,12 +1153,12 @@
 }
 
 .gradetracker-insight-warning .gradetracker-insight-action {
-    color: #6c3b00;
+    color: var(--coifish-warning-deep);
 }
 
 .gradetracker-insight-info .gradetracker-insight-card-header {
     background: rgba(13, 110, 253, 0.08);
-    color: #084298;
+    color: var(--coifish-info-deep);
     border-bottom: 2px solid rgba(13, 110, 253, 0.15);
 }
 
@@ -1144,7 +1167,7 @@
 }
 
 .gradetracker-insight-info .gradetracker-insight-action {
-    color: #084298;
+    color: var(--coifish-info-deep);
 }
 
 .gradetracker-coursedesign-notice {
@@ -1153,14 +1176,14 @@
 }
 
 .gradetracker-cohort-crossgroup-diagnostics {
-    border-top: 1px solid #dee2e6;
+    border-top: 1px solid var(--bs-border-color);
     padding-top: 0.75rem;
 }
 
 .gradetracker-cohort-subsection-title {
     font-size: 0.9rem;
     font-weight: 600;
-    color: #6c757d;
+    color: var(--bs-secondary-color);
 }
 
 /* ── Cohort Insights view ── */
@@ -1174,7 +1197,7 @@
 .gradetracker-cohort-section-title {
     font-size: 1rem;
     font-weight: 600;
-    color: #495057;
+    color: color-mix(in srgb, var(--bs-body-color) 85%, var(--bs-body-bg));
 }
 
 /* Presence cards. */
@@ -1182,8 +1205,8 @@
     min-width: 220px;
     padding: 1.1rem 1.2rem;
     border-radius: 10px;
-    border: 1px solid #dee2e6;
-    background: #fff;
+    border: 1px solid var(--bs-border-color);
+    background: var(--bs-body-bg);
 }
 
 .gradetracker-presence-card-title {
@@ -1193,7 +1216,7 @@
 .gradetracker-presence-bars {
     height: 100px;
     padding-top: 20px;
-    background: #f8f9fa;
+    background: var(--bs-tertiary-bg);
     border-radius: 6px;
     padding-left: 4px;
     padding-right: 4px;
@@ -1225,7 +1248,7 @@
     text-align: center;
     font-size: 0.72em;
     font-weight: 700;
-    color: #495057;
+    color: color-mix(in srgb, var(--bs-body-color) 85%, var(--bs-body-bg));
 }
 
 .gradetracker-presence-bar-none {
@@ -1250,7 +1273,7 @@
 
 .gradetracker-presence-bar-label {
     font-size: 0.72em;
-    color: #495057;
+    color: color-mix(in srgb, var(--bs-body-color) 85%, var(--bs-body-bg));
     white-space: nowrap;
     font-weight: 500;
 }
@@ -1266,7 +1289,7 @@
 }
 
 .gradetracker-presence-dot-none {
-    background: #e9ecef;
+    background: var(--bs-secondary-bg);
 }
 
 .gradetracker-presence-dot-emerging {
@@ -1295,7 +1318,7 @@
 }
 
 .gradetracker-tp-teacher-panel {
-    border-color: #dee2e6;
+    border-color: var(--bs-border-color);
 }
 
 /* Grade distribution chart. */
@@ -1360,24 +1383,24 @@
 }
 
 .gradetracker-crossgroup-table tfoot td {
-    border-top: 2px solid #dee2e6;
+    border-top: 2px solid var(--bs-border-color);
 }
 
 /* Diagnostic card detail link. */
 .gradetracker-insight-card-footer {
     padding: 0.5rem 1rem 0.7rem;
-    border-top: 1px solid rgba(0, 0, 0, 0.06);
+    border-top: 1px solid var(--bs-border-color-translucent);
 }
 
 .gradetracker-detail-link {
     font-size: 0.78em;
-    color: #6c757d;
+    color: var(--bs-secondary-color);
     text-decoration: none;
     transition: color 200ms ease;
 }
 
 .gradetracker-detail-link:hover {
-    color: #0d6efd;
+    color: var(--coifish-primary-ink);
     text-decoration: underline;
 }
 
@@ -1387,40 +1410,40 @@
 }
 
 .gradetracker-detail-header-warning {
-    background: #fff8e1;
+    background: color-mix(in srgb, var(--bs-warning) 10%, var(--bs-body-bg));
     border-color: #ffc107;
-    color: #856404;
+    color: var(--coifish-warning-text);
 }
 
 .gradetracker-detail-header-danger {
-    background: #fce4ec;
+    background: color-mix(in srgb, var(--bs-danger) 12%, var(--bs-body-bg));
     border-color: #dc3545;
-    color: #842029;
+    color: var(--coifish-danger-deep);
 }
 
 .gradetracker-detail-header-info {
-    background: #e7f1ff;
+    background: color-mix(in srgb, var(--bs-primary) 10%, var(--bs-body-bg));
     border-color: #0d6efd;
-    color: #084298;
+    color: var(--coifish-info-deep);
 }
 
 .gradetracker-detail-section-title {
     font-size: 0.88rem;
     font-weight: 600;
-    color: #495057;
+    color: color-mix(in srgb, var(--bs-body-color) 85%, var(--bs-body-bg));
     margin-bottom: 0.6rem;
 }
 
 .gradetracker-detail-text {
     font-size: 0.88em;
     line-height: 1.65;
-    color: #495057;
+    color: color-mix(in srgb, var(--bs-body-color) 85%, var(--bs-body-bg));
 }
 
 .gradetracker-logdata-table-wrap {
     max-height: 280px;
     overflow-y: auto;
-    border: 1px solid #dee2e6;
+    border: 1px solid var(--bs-border-color);
     border-radius: 4px;
 }
 
@@ -1436,7 +1459,7 @@
     font-size: 0.85em;
     text-transform: uppercase;
     letter-spacing: 0.03em;
-    color: #6c757d;
+    color: var(--bs-secondary-color);
 }
 
 .gradetracker-logdata-highlight td {
@@ -1447,15 +1470,15 @@
     display: flex;
     flex-direction: column;
     padding: 0.5rem 0.85rem;
-    background: #f8f9fa;
-    border: 1px solid #e9ecef;
+    background: var(--bs-tertiary-bg);
+    border: 1px solid var(--bs-border-color);
     border-radius: 8px;
     min-width: 120px;
 }
 
 .gradetracker-detail-metric-label {
     font-size: 0.72em;
-    color: #6c757d;
+    color: var(--bs-secondary-color);
     text-transform: uppercase;
     letter-spacing: 0.03em;
     font-weight: 600;
@@ -1464,7 +1487,7 @@
 .gradetracker-detail-metric-value {
     font-size: 1.05em;
     font-weight: 700;
-    color: #212529;
+    color: var(--bs-body-color);
 }
 
 .gradetracker-detail-threshold-table {
@@ -1473,7 +1496,7 @@
 
 .gradetracker-detail-threshold-label {
     font-weight: 600;
-    color: #495057;
+    color: color-mix(in srgb, var(--bs-body-color) 85%, var(--bs-body-bg));
     white-space: nowrap;
     width: 1%;
     padding-right: 1rem;
@@ -1493,9 +1516,9 @@
 /* Sociogram */
 .gradetracker-sociogram-container {
     position: relative;
-    border: 1px solid #e9ecef;
+    border: 1px solid var(--bs-border-color);
     border-radius: 8px;
-    background: #fafbfc;
+    background: var(--bs-tertiary-bg);
     overflow: hidden;
     min-height: 300px;
 }
@@ -1508,7 +1531,7 @@
 
 .gradetracker-sociogram-label {
     font-size: 10px;
-    fill: #6c757d;
+    fill: var(--bs-secondary-color);
     pointer-events: none;
 }
 
@@ -1517,7 +1540,7 @@
 }
 
 .gradetracker-sociogram-node:hover circle {
-    stroke: #343a40;
+    stroke: var(--bs-body-color);
     stroke-width: 3;
 }
 
@@ -1570,7 +1593,7 @@
 .gradetracker-selfreg-indicator {
     position: relative;
     height: 18px;
-    background: #f0f0f0;
+    background: var(--bs-secondary-bg);
     border-radius: 9px;
     overflow: hidden;
     cursor: default;
@@ -1598,20 +1621,20 @@
     font-size: 0.68em;
     line-height: 18px;
     padding: 0 6px;
-    color: #333;
+    color: var(--bs-body-color);
     white-space: nowrap;
 }
 
 /* Self-regulation explanation panel */
 .gradetracker-selfreg-explain-btn {
     font-size: 0.72em;
-    color: #6c757d;
+    color: var(--bs-secondary-color);
 }
 
 .gradetracker-selfreg-explain {
     font-size: 0.78em;
     line-height: 1.5;
-    color: #495057;
+    color: color-mix(in srgb, var(--bs-body-color) 85%, var(--bs-body-bg));
 }
 
 .gradetracker-selfreg-explain dt {
@@ -1622,7 +1645,7 @@
 .gradetracker-selfreg-explain dd {
     margin-left: 0;
     margin-bottom: 0.15rem;
-    color: #6c757d;
+    color: var(--bs-secondary-color);
 }
 
 /* ── Coordinator tab ── */
@@ -1632,8 +1655,8 @@
 }
 
 .gradereport-coifish-coordinator .card-header {
-    background-color: #f8f9fa;
-    border-bottom: 1px solid #dee2e6;
+    background-color: var(--bs-tertiary-bg);
+    border-bottom: 1px solid var(--bs-border-color);
 }
 
 .gradereport-coifish-coordinator .table th {
@@ -1662,7 +1685,7 @@
     height: 6px;
     -webkit-appearance: none;
     appearance: none;
-    background: #dee2e6;
+    background: var(--bs-secondary-bg);
     border-radius: 3px;
     outline: none;
     cursor: pointer;
@@ -1675,7 +1698,7 @@
     border-radius: 50%;
     background: #0d6efd;
     cursor: pointer;
-    border: 2px solid #fff;
+    border: 2px solid var(--bs-body-bg);
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
 }
 .gradetracker-slider-input::-moz-range-thumb {
@@ -1684,7 +1707,7 @@
     border-radius: 50%;
     background: #0d6efd;
     cursor: pointer;
-    border: 2px solid #fff;
+    border: 2px solid var(--bs-body-bg);
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
 }
 .gradetracker-slider-input:focus::-webkit-slider-thumb {
@@ -1712,7 +1735,7 @@
     height: 6px;
     -webkit-appearance: none;
     appearance: none;
-    background: #dee2e6;
+    background: var(--bs-secondary-bg);
     border-radius: 3px;
     outline: none;
     cursor: pointer;
@@ -1725,7 +1748,7 @@
     border-radius: 50%;
     background: #0d6efd;
     cursor: pointer;
-    border: 2px solid #fff;
+    border: 2px solid var(--bs-body-bg);
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
 }
 .gradetracker-optslider-wrap .gradetracker-slider-input::-moz-range-thumb {
@@ -1734,7 +1757,7 @@
     border-radius: 50%;
     background: #0d6efd;
     cursor: pointer;
-    border: 2px solid #fff;
+    border: 2px solid var(--bs-body-bg);
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
 }
 .gradetracker-optslider-wrap .gradetracker-slider-value {
@@ -1753,13 +1776,13 @@
     height: 14px;
     border-radius: 7px;
     overflow: hidden;
-    border: 1px solid #dee2e6;
+    border: 1px solid var(--bs-border-color);
 }
 .gradetracker-levels-zone {
     transition: width .15s ease;
 }
 .gradetracker-zone-none {
-    background: #e9ecef;
+    background: var(--bs-secondary-bg);
 }
 
 .gradetracker-zone-emerging {
@@ -1807,7 +1830,7 @@
     height: 5px;
     -webkit-appearance: none;
     appearance: none;
-    background: #dee2e6;
+    background: var(--bs-secondary-bg);
     border-radius: 3px;
     outline: none;
     cursor: pointer;
@@ -1818,18 +1841,18 @@
     width: 14px;
     height: 14px;
     border-radius: 50%;
-    background: #495057;
+    background: color-mix(in srgb, var(--bs-body-color) 85%, var(--bs-body-bg));
     cursor: pointer;
-    border: 2px solid #fff;
+    border: 2px solid var(--bs-body-bg);
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
 }
 .gradetracker-levels-slider::-moz-range-thumb {
     width: 14px;
     height: 14px;
     border-radius: 50%;
-    background: #495057;
+    background: color-mix(in srgb, var(--bs-body-color) 85%, var(--bs-body-bg));
     cursor: pointer;
-    border: 2px solid #fff;
+    border: 2px solid var(--bs-body-bg);
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
 }
 .gradetracker-levels-val {
@@ -1839,7 +1862,7 @@
     font-size: 0.8rem;
 }
 .gradetracker-levels-label-text {
-    color: #6c757d;
+    color: var(--bs-secondary-color);
 }
 
 /* Sortable-table styling: subtle hover hint + brighter chevron once a column is active. */
@@ -1847,30 +1870,30 @@
     user-select: none;
 }
 .gradetracker-sortable-table th.gradetracker-sortable:hover {
-    background-color: rgba(0, 0, 0, 0.04);
+    background-color: color-mix(in srgb, var(--bs-body-color) 5%, transparent);
 }
 .gradetracker-sortable-table th[data-sortdir] .gradetracker-sort-icon.gradetracker-sort-icon {
     /* Higher-specificity selector so we can drop the !important previously needed
        to win over .text-muted in the same FA icon — stylelint rejects !important. */
-    color: #495057;
+    color: color-mix(in srgb, var(--bs-body-color) 85%, var(--bs-body-bg));
 }
 
 /* ── Student pulse modal (dashboard layout) ── */
 .gradereport-coifish-pulse {
     --coifish-pulse-accent: #0d553f;
-    --coifish-pulse-track: #e9ecef;
+    --coifish-pulse-track: var(--bs-secondary-bg);
     --coifish-pulse-up: #198754;
     --coifish-pulse-down: #b54708;
-    --coifish-pulse-same: #6c757d;
+    --coifish-pulse-same: var(--bs-secondary-color);
 }
 .gradereport-coifish-pulse-sub {
     margin-top: 0.1rem;
     font-size: 0.8rem;
-    color: #6c757d;
+    color: var(--bs-secondary-color);
 }
 .gradereport-coifish-pulse-help-btn {
     margin-left: calc(0.4rem + 5px);
-    color: #888;
+    color: var(--bs-secondary-color);
     font-size: 0.8rem;
     line-height: 1;
     text-decoration: none;
@@ -1885,12 +1908,12 @@
     border-radius: 8px;
     background: rgba(13, 85, 63, 0.05);
     font-size: 0.88rem;
-    color: #495057;
+    color: color-mix(in srgb, var(--bs-body-color) 85%, var(--bs-body-bg));
 }
 .gradereport-coifish-pulse-help-inner strong {
     display: block;
     margin-bottom: 0.25rem;
-    color: #0d553f;
+    color: var(--coifish-pulse-accent);
 }
 .gradereport-coifish-pulse-hero-ring {
     position: relative;
@@ -1904,7 +1927,7 @@
     position: absolute;
     inset: 15px;
     border-radius: 50%;
-    background: #fff;
+    background: var(--bs-body-bg);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1917,14 +1940,14 @@
     margin-top: 0.5rem;
     font-size: 1.5rem;
     font-weight: 800;
-    color: #212529;
+    color: var(--bs-body-color);
     line-height: 1.2;
 }
 .gradereport-coifish-pulse-hero-caption {
     font-size: 0.72rem;
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    color: #6c757d;
+    color: var(--bs-secondary-color);
 }
 .gradereport-coifish-pulse-trend {
     display: inline-flex;
@@ -1983,26 +2006,26 @@
     font-size: 0.82rem;
     font-weight: 700;
     line-height: 1.1;
-    color: #212529;
+    color: var(--bs-body-color);
     text-align: center;
 }
 .gradereport-coifish-pulse-badge-sub {
     font-size: 0.72rem;
     line-height: 1.1;
-    color: #6c757d;
+    color: var(--bs-secondary-color);
     text-align: center;
 }
 .gradereport-coifish-pulse-card {
     height: 100%;
-    border: 1px solid #e6e8eb;
+    border: 1px solid var(--bs-border-color);
     border-radius: 14px;
-    background: #fff;
+    background: var(--bs-body-bg);
     overflow: hidden;
     box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
     transition: box-shadow 150ms ease, border-color 150ms ease;
 }
 .gradereport-coifish-pulse-card:hover {
-    border-color: #cfd4da;
+    border-color: color-mix(in srgb, var(--bs-border-color) 70%, var(--bs-body-color));
     box-shadow: 0 4px 12px rgba(16, 24, 40, 0.08);
 }
 .gradereport-coifish-pulse-card-face {
@@ -2025,7 +2048,7 @@
     margin-top: 0.2rem;
     font-size: 0.82rem;
     font-weight: 700;
-    color: #212529;
+    color: var(--bs-body-color);
     line-height: 1.2;
 }
 .gradereport-coifish-pulse-card-level {
@@ -2045,7 +2068,7 @@
     position: absolute;
     inset: 5px;
     border-radius: 50%;
-    background: #fff;
+    background: var(--bs-body-bg);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -2055,7 +2078,7 @@
 .gradereport-coifish-pulse-chevron {
     margin-top: 0.15rem;
     font-size: 0.7rem;
-    color: #adb5bd;
+    color: var(--bs-tertiary-color);
     transition: transform 200ms ease;
 }
 .gradereport-coifish-pulse-card-face[aria-expanded="true"] .gradereport-coifish-pulse-chevron {
@@ -2063,7 +2086,7 @@
 }
 .gradereport-coifish-pulse-drill-inner {
     padding: 0 0.7rem 0.7rem;
-    border-top: 1px solid #f0f1f3;
+    border-top: 1px solid var(--bs-border-color-translucent);
     text-align: left;
 }
 .gradereport-coifish-pulse-drill-heading {
@@ -2072,13 +2095,13 @@
     text-transform: uppercase;
     letter-spacing: 0.04em;
     font-weight: 700;
-    color: #6c757d;
+    color: var(--bs-secondary-color);
 }
 .gradereport-coifish-pulse-drill-text {
     margin: 0;
     font-size: 0.82rem;
     line-height: 1.45;
-    color: #495057;
+    color: color-mix(in srgb, var(--bs-body-color) 85%, var(--bs-body-bg));
 }
 .gradereport-coifish-pulse-suggestions {
     border-left: 3px solid var(--coifish-pulse-accent);
@@ -2090,7 +2113,7 @@
     margin-bottom: 0.3rem;
     font-size: 0.9rem;
     font-weight: 700;
-    color: #0d553f;
+    color: var(--coifish-pulse-accent);
 }
 .gradereport-coifish-pulse-suggestions ul {
     margin-bottom: 0;
@@ -2103,7 +2126,7 @@
 .gradereport-coifish-pulse-duedates-nudge {
     margin-top: 0.4rem;
     font-size: 0.82rem;
-    color: #6c757d;
+    color: var(--bs-secondary-color);
 }
 .gradereport-coifish-pulse-access {
     display: inline-flex;
@@ -2111,17 +2134,17 @@
     padding: 0.35rem 0.75rem;
     border-radius: 999px;
     font-size: 0.82rem;
-    background: #f1f3f5;
-    color: #495057;
+    background: var(--bs-tertiary-bg);
+    color: color-mix(in srgb, var(--bs-body-color) 85%, var(--bs-body-bg));
 }
 .gradereport-coifish-pulse-access-ok {
     background: rgba(25, 135, 84, 0.1);
-    color: #146c43;
+    color: var(--coifish-success-deep);
 }
 
 @media (min-width: 768px) {
     .gradereport-coifish-pulse-summary {
-        border-right: 1px solid #eef0f2;
+        border-right: 1px solid var(--bs-border-color-translucent);
     }
 }
 
@@ -2247,7 +2270,7 @@
 .gradetracker-concern-prior {
     background: color-mix(in srgb, var(--bs-purple, #6f42c1) 12%, var(--bs-body-bg));
     border-color: color-mix(in srgb, var(--bs-purple, #6f42c1) 30%, var(--bs-body-bg));
-    color: var(--bs-purple, #6f42c1);
+    color: var(--coifish-purple-ink);
 }
 
 .gradetracker-concern-extensions {
@@ -2297,7 +2320,7 @@
 
 .gradetracker-chart-launch-cta {
     font-size: 0.8125rem;
-    color: var(--bs-primary);
+    color: var(--bs-link-color);
 }
 
 /* Missed due date cards in the Act now band: one per activity. */
@@ -2333,7 +2356,7 @@
     display: grid;
     place-items: center;
     background: var(--bs-primary-bg-subtle);
-    color: var(--bs-primary);
+    color: var(--bs-primary-text-emphasis);
     font-size: 1.05rem;
 }
 
@@ -2444,7 +2467,7 @@
 .gradetracker-missed-older summary {
     cursor: pointer;
     font-size: 0.875rem;
-    color: var(--bs-primary);
+    color: var(--bs-link-color);
 }
 
 @media (max-width: 991.98px) {
@@ -3544,4 +3567,229 @@ body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"] .coifish-
     .coifish-mod .coifish-mod-stem {
         background: currentcolor;
     }
+}
+
+/* ===== Dark mode =====
+ *
+ * Boost Union (and Boost, where it offers one) set data-bs-theme="dark", which gives Bootstrap's variables their dark
+ * values: everything above built from them follows. Only the inks need lighter values, and a few Bootstrap classes
+ * that keep their light colours in dark mode need the variables instead.
+ *
+ * The Simple course format has a dark mode of its own (data-simple-theme on the body, on every page of a course using
+ * it). It repaints Moodle's elements one by one and leaves Bootstrap's variables light, so here the variables get its
+ * dark palette, on the report's own page and on what the plugin shows elsewhere (the report on a user's course profile,
+ * the student pulse on the course page). The attribute is doubled, as the format does, to win over its rules.
+ */
+
+/* Sociogram: lines and node rims are drawn by the script in fixed colours; CSS overrides them in both modes. */
+
+.gradetracker-sociogram-container line {
+    stroke: var(--bs-secondary-color);
+}
+
+.gradetracker-sociogram-container circle {
+    stroke: var(--bs-tertiary-bg);
+}
+
+/* Inks. */
+
+[data-bs-theme="dark"] {
+    --coifish-success-ink: #75b798;
+    --coifish-success-deep: #75b798;
+    --coifish-primary-ink: #6ea8fe;
+    --coifish-info-deep: #9ec5fe;
+    --coifish-danger-ink: #ea868f;
+    --coifish-danger-deep: #f1aeb5;
+    --coifish-fail-ink: #ea868f;
+    --coifish-orange-ink: #feb272;
+    --coifish-risk-ink: #feb272;
+    --coifish-warning-deep: #ffc98a;
+    --coifish-warning-text: #ffda6a;
+    --coifish-borderline-ink: #ffda6a;
+    --coifish-gold-ink: #e9c46a;
+    --coifish-brand-ink: #6fcfa9;
+    --coifish-purple-ink: #c29ffa;
+}
+
+[data-bs-theme="dark"] .gradereport-coifish-pulse {
+    --coifish-pulse-accent: #6fcfa9;
+    --coifish-pulse-up: #75b798;
+    --coifish-pulse-down: #feb272;
+}
+
+/* The Simple format's own hues, so the report matches the rest of its dark pages. */
+
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"] {
+    --coifish-success-ink: #34d399;
+    --coifish-success-deep: #34d399;
+    --coifish-primary-ink: #5b9bf5;
+    --coifish-info-deep: #5bc0f8;
+    --coifish-danger-ink: #f87171;
+    --coifish-danger-deep: #f87171;
+    --coifish-fail-ink: #f87171;
+    --coifish-orange-ink: #fb923c;
+    --coifish-risk-ink: #fb923c;
+    --coifish-warning-deep: #fbbf24;
+    --coifish-warning-text: #fbbf24;
+    --coifish-borderline-ink: #fbbf24;
+    --coifish-gold-ink: #fbbf24;
+    --coifish-brand-ink: #34d399;
+    --coifish-purple-ink: #c4a5f5;
+}
+
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"] .gradereport-coifish-pulse {
+    --coifish-pulse-accent: #34d399;
+    --coifish-pulse-up: #34d399;
+    --coifish-pulse-down: #fb923c;
+}
+
+/* The Simple format's palette, as Bootstrap's variables. */
+
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"] :is(
+.path-grade-report-coifish #region-main,
+.path-grade-report-coifish .modal,
+.gradereport-coifish,
+.gradereport-coifish-pulse) {
+    --bs-body-color: #e8eaf0;
+    --bs-body-color-rgb: 232, 234, 240;
+    --bs-body-bg: #0f1420;
+    --bs-body-bg-rgb: 15, 20, 32;
+    --bs-emphasis-color: #fff;
+    --bs-emphasis-color-rgb: 255, 255, 255;
+    --bs-secondary-color: #a8b0c3;
+    --bs-secondary-color-rgb: 168, 176, 195;
+    --bs-tertiary-color: #8b94a8;
+    --bs-tertiary-color-rgb: 139, 148, 168;
+    --bs-secondary-bg: #2a3346;
+    --bs-secondary-bg-rgb: 42, 51, 70;
+    --bs-tertiary-bg: #182234;
+    --bs-tertiary-bg-rgb: 24, 34, 52;
+    --bs-border-color: #2a3346;
+    --bs-border-color-translucent: rgba(255, 255, 255, 0.1);
+    --bs-link-color: #5b9bf5;
+    --bs-link-color-rgb: 91, 155, 245;
+    --bs-link-hover-color: #93bdf8;
+    --bs-link-hover-color-rgb: 147, 189, 248;
+    --bs-primary-text-emphasis: #8db8f7;
+    --bs-primary-bg-subtle: #142943;
+    --bs-primary-border-subtle: #2a4a7a;
+    --bs-secondary-text-emphasis: #c4cad6;
+    --bs-secondary-bg-subtle: #232b3d;
+    --bs-secondary-border-subtle: #2a3346;
+    --bs-success-text-emphasis: #34d399;
+    --bs-success-bg-subtle: #0f2e22;
+    --bs-success-border-subtle: #1a4a37;
+    --bs-danger-text-emphasis: #f87171;
+    --bs-danger-bg-subtle: #3a1418;
+    --bs-danger-border-subtle: #5c2028;
+    --bs-warning-text-emphasis: #fbbf24;
+    --bs-warning-bg-subtle: #3a2e0f;
+    --bs-warning-border-subtle: #5c491a;
+    --bs-info-text-emphasis: #5bc0f8;
+    --bs-info-bg-subtle: #0f2c3a;
+    --bs-info-border-subtle: #1a4a5c;
+    color: var(--bs-body-color);
+}
+
+/* Cards and dialogs sit on the format's raised surface, one step lighter than the page; their insets one step more. */
+
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"] :is(
+.path-grade-report-coifish #region-main,
+.path-grade-report-coifish .modal,
+.gradereport-coifish,
+.gradereport-coifish-pulse) :is(.card, .modal-content) {
+    --bs-body-bg: #182234;
+    --bs-body-bg-rgb: 24, 34, 52;
+    --bs-tertiary-bg: #1e293d;
+    --bs-tertiary-bg-rgb: 30, 41, 61;
+}
+
+/* The format brightens every link with a filter, which also washes out the buttons and chips that are links. */
+
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"] :is(
+.path-grade-report-coifish #region-main,
+.path-grade-report-coifish .modal,
+.gradereport-coifish,
+.gradereport-coifish-pulse) :is(a, a:hover) {
+    filter: none;
+}
+
+/* Close buttons are a dark glyph; Boost's dark mode inverts them, the format does not. */
+
+body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"] :is(
+.path-grade-report-coifish #region-main,
+.path-grade-report-coifish .modal,
+.gradereport-coifish,
+.gradereport-coifish-pulse) .btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+/* Bootstrap classes that keep light colours in dark mode, in either kind of dark mode. Table header rows and state
+   rows take the subtle tints; coloured text takes the emphasis shades, which are light in dark mode. */
+
+:is([data-bs-theme="dark"], body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"]) :is(
+[class*="gradetracker-"],
+[class*="gradereport-coifish"],
+[class*="gradeoverview-"],
+.coifish-mod) .table-light {
+    --bs-table-bg: var(--bs-tertiary-bg);
+    --bs-table-color: var(--bs-body-color);
+    --bs-table-border-color: var(--bs-border-color);
+}
+
+:is([data-bs-theme="dark"], body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"]) :is(
+[class*="gradetracker-"],
+[class*="gradereport-coifish"],
+[class*="gradeoverview-"]) .table-warning {
+    --bs-table-bg: var(--bs-warning-bg-subtle);
+    --bs-table-color: var(--bs-body-color);
+    --bs-table-border-color: var(--bs-warning-border-subtle);
+}
+
+:is([data-bs-theme="dark"], body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"]) :is(
+[class*="gradetracker-"],
+[class*="gradereport-coifish"],
+[class*="gradeoverview-"]) .table-danger {
+    --bs-table-bg: var(--bs-danger-bg-subtle);
+    --bs-table-color: var(--bs-body-color);
+    --bs-table-border-color: var(--bs-danger-border-subtle);
+}
+
+:is([data-bs-theme="dark"], body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"]) :is(
+[class*="gradetracker-"],
+[class*="gradereport-coifish"],
+[class*="gradeoverview-"]) .table-success {
+    --bs-table-bg: var(--bs-success-bg-subtle);
+    --bs-table-color: var(--bs-body-color);
+    --bs-table-border-color: var(--bs-success-border-subtle);
+}
+
+:is([data-bs-theme="dark"], body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"]) :is(
+[class*="gradetracker-"],
+[class*="gradereport-coifish"],
+[class*="gradeoverview-"]) :is(.table-primary, .table-info) {
+    --bs-table-bg: var(--bs-primary-bg-subtle);
+    --bs-table-color: var(--bs-body-color);
+    --bs-table-border-color: var(--bs-primary-border-subtle);
+}
+
+:is([data-bs-theme="dark"], body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"]) :is(
+[class*="gradetracker-"],
+[class*="gradereport-coifish"],
+[class*="gradeoverview-"]) .text-success {
+    color: var(--bs-success-text-emphasis) !important; /* stylelint-disable-line declaration-no-important */
+}
+
+:is([data-bs-theme="dark"], body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"]) :is(
+[class*="gradetracker-"],
+[class*="gradereport-coifish"],
+[class*="gradeoverview-"]) .text-danger {
+    color: var(--bs-danger-text-emphasis) !important; /* stylelint-disable-line declaration-no-important */
+}
+
+:is([data-bs-theme="dark"], body.format-simple[data-simple-theme="dark"][data-simple-theme="dark"]) :is(
+[class*="gradetracker-"],
+[class*="gradereport-coifish"],
+[class*="gradeoverview-"]) .text-primary {
+    color: var(--bs-primary-text-emphasis) !important; /* stylelint-disable-line declaration-no-important */
 }

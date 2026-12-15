@@ -41,8 +41,12 @@ define('gradereport_coifish/riskquadrant', ['core/chartjs-lazy'], function(Chart
             ctx.fillStyle = 'rgba(40, 167, 69, 0.07)';
             ctx.fillRect(midX, area.top, area.right - midX, midY - area.top);
 
+            // Lines and labels take the page's text colour, so they show in light and dark mode alike.
+            var ink = window.getComputedStyle(chart.canvas).color || 'rgb(0, 0, 0)';
+
             // Draw threshold lines.
-            ctx.strokeStyle = 'rgba(0,0,0,0.15)';
+            ctx.strokeStyle = ink;
+            ctx.globalAlpha = 0.2;
             ctx.lineWidth = 1;
             ctx.setLineDash([5, 3]);
             ctx.beginPath();
@@ -55,7 +59,8 @@ define('gradereport_coifish/riskquadrant', ['core/chartjs-lazy'], function(Chart
 
             // Quadrant labels.
             ctx.font = '11px sans-serif';
-            ctx.fillStyle = 'rgba(0,0,0,0.3)';
+            ctx.fillStyle = ink;
+            ctx.globalAlpha = 0.45;
             ctx.textAlign = 'left';
             ctx.fillText(options.labelTopRight || 'On track', midX + 6, area.top + 16);
             ctx.textAlign = 'right';
@@ -128,6 +133,12 @@ define('gradereport_coifish/riskquadrant', ['core/chartjs-lazy'], function(Chart
             canvas.style.maxHeight = '420px';
             container.appendChild(canvas);
 
+            // Axis titles, ticks and grid follow the page's text colour, for dark mode.
+            var style = window.getComputedStyle(container);
+            var ink = style.color || 'rgb(33, 37, 41)';
+            var muted = style.getPropertyValue('--bs-secondary-color').trim() || ink;
+            var grid = style.getPropertyValue('--bs-border-color').trim() || 'rgba(0, 0, 0, 0.1)';
+
             var bgColours = students.map(function(s) {
                 return getPointColour(s.x, s.y, engThresh, gradeThresh);
             });
@@ -153,12 +164,16 @@ define('gradereport_coifish/riskquadrant', ['core/chartjs-lazy'], function(Chart
                         x: {
                             min: 0,
                             max: 100,
-                            title: {display: true, text: labelX}
+                            title: {display: true, text: labelX, color: ink},
+                            ticks: {color: muted},
+                            grid: {color: grid}
                         },
                         y: {
                             min: 0,
                             max: 100,
-                            title: {display: true, text: labelY}
+                            title: {display: true, text: labelY, color: ink},
+                            ticks: {color: muted},
+                            grid: {color: grid}
                         }
                     },
                     plugins: {
